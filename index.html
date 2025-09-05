@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Teacher's Day Madam Jii</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+       body {
+      background-color: black;
+      color: white; /* Ensures text is visible */
+    }
+      #playBtn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        background-color: #ff69b4;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      }
+      #balloon-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 50px;
+  height: 80px;
+  background-color: red; /* you can randomize colors */
+  border-radius: 60% 60% 80% 80%;
+  opacity: 0.8;
+  animation: floatUp ease-in infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--x)) translateY(-120vh) rotate(var(--rotate));
+    opacity: 0;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <!-- 🎵 Background Music -->
+    <audio id="bgMusic" loop>
+      <source src="song.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <!-- 🔊 Play Button -->
+    <button id="playBtn">Play Music 🎵</button>
+
+    <script>
+      const playBtn = document.getElementById("playBtn");
+      const bgMusic = document.getElementById("bgMusic");
+
+      playBtn.addEventListener("click", function () {
+        bgMusic.play();
+        playBtn.style.display = "none"; // hide button after playing
+      });
+    </script>
+
+    <!-- The rest of your HTML content starts here -->
+    <div class="gif">
+      <!-- Your GIF content here -->
+    </div>
+
+    <div class="pop-up">
+      <div id="wrapper">
+        <div class="envelope open">
+          <div class="flap front"></div>
+          <div class="flap top"></div>
+          <div class="letter"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book">
+      <div class="book-first"></div>
+    </div>
+
+    <script src="./confetti.js"></script>
+    <script>
+      const startit = () => {
+        setTimeout(function () {
+          confetti.start();
+        }, 2000);
+      };
+
+      const stopit = () => {
+        setTimeout(function () {
+          confetti.stop();
+        }, 7000);
+      };
+
+      startit();
+      stopit();
+    </script>
+
+    <div>
+      <marquee
+        width="100%"
+        scrolldelay="60"
+        direction="right"
+        height="30px"
+        class="top"
+      >
+        😄❤️🎉👨‍🏫📚🎈🌟🔔🎁🎊🌼🌟✨🚀💫🌍🔍🎓📝💡🖋️📖...
+      </marquee>
+
+      <marquee width="100%" direction="right" height="30px" class="bottom">
+        🌟🔔🎁🎊📚❤️😄🎉🎓💫🌼✨🚀🔍🎈💡📝🖋️📖🌍...
+      </marquee>
+    </div>
+
+    <div class="let">
+      <div class="happy">
+        <h1><span>H</span><span>A</span><span>P</span><span>P</span><span>Y</span></h1>
+      </div>
+
+      <div class="happy">
+        <h1><span>T</span><span>E</span><span>A</span><span>C</span><span>H</span><span>E</span><span>R</span><span>S</span></h1>
+      </div>
+
+      <div class="happy">
+        <h1><span>D</span><span>A</span><span>Y</span></h1>
+      </div>
+
+      <div class="happy">
+        <h1>
+          <span>M</span><span>A</span><span>D</span><span>A</span><span>M</span><br />
+          <span>J</span><span>I</span><span>I</span>
+        </h1>
+      </div>
+
+      <div class="message">
+        <h2>
+          Dear Meri Pyaari Madam Jii, 🌟<br />
+          I have learned so much from you about the world and how it works. Each
+          class was a blast—almost like a fun podcast! 🎙️ I'm deeply grateful
+          for everything you have taught me. 🙏 Thank you for making learning
+          enjoyable and inspiring! 🌈
+        </h2>
+      </div>
+    </div>
+     <div id="balloon-container"></div>
+    <script>
+  const container = document.getElementById('balloon-container');
+  function createBalloon() {
+    const b = document.createElement('div');
+    b.classList.add('balloon');
+    b.style.setProperty('--x', (Math.random() * window.innerWidth - window.innerWidth/2) + 'px');
+    b.style.setProperty('--rotate', (Math.random() * 60 - 30) + 'deg');
+    b.style.backgroundColor = `hsl(${Math.random()*360}, 70%, 70%)`;
+    b.style.left = `${Math.random() * window.innerWidth}px`;
+    b.style.animationDuration = `${10 + Math.random() * 10}s`;
+    container.appendChild(b);
+    setTimeout(() => b.remove(), (parseFloat(b.style.animationDuration) + 1) * 1000);
+  }
+
+  // Create balloons every 0.5–1 second
+  setInterval(createBalloon, 700);
+  window.addEventListener('load', () => {
+    for (let i = 0; i < 5; i++) createBalloon(); // starting burst
+  });
+</script>
+
+  </body>
+</html>
